@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Page Turners Book Club | Connect with Passionate Readers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.8;
+            color: #2a2a2a;
+            background: #f8f5f0;
+            font-size: 18px;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c5530 0%, #1a3a20 100%);
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.15);
+        }
+        
+        .logo h1 {
+            font-size: 3.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .logo p {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #4a7c59 0%, #3a6c49 100%);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 20px rgba(0,0,0,0.12);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 0.9rem 2rem;
+            border-radius: 35px;
+            transition: all 0.4s ease;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 85, 48, 0.92), rgba(44, 85, 48, 0.94)), var(--hero-background, url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'));
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 10rem 2rem;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 3.8rem;
+            margin-bottom: 2rem;
+            font-weight: 900;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            opacity: 0.98;
+            line-height: 1.7;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #c19b2c 100%);
+            color: white;
+            padding: 1.5rem 4rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.5rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            border: 3px solid rgba(255,255,255,0.4);
+            letter-spacing: 0.5px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+            background: linear-gradient(135deg, #e6c260 0%, #d4af37 100%);
+        }
+        
+        /* Page Sections */
+        .page-section {
+            padding: 7rem 0;
+            display: none;
+        }
+        
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.9s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-bg {
+            background: white;
+            border-radius: 20px;
+            padding: 5rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            margin: 2.5rem 0;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+        
+        h2 {
+            color: #2c5530;
+            margin-bottom: 4rem;
+            text-align: center;
+            font-size: 3.2rem;
+            font-weight: 900;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+        
+        h2:after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 6px;
+            background: linear-gradient(90deg, #d4af37, #e6c260);
+            margin: 2rem auto;
+            border-radius: 3px;
+        }
+        
+        .section-intro {
+            text-align: center;
+            font-size: 1.6rem;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            line-height: 1.9;
+            font-weight: 500;
+        }
+        
+        /* Organizer Section */
+        .organizer-container {
+            display: flex;
+            gap: 5rem;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .organizer-photo {
+            flex: 0 0 320px;
+            position: relative;
+        }
+        
+        .organizer-photo img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 10px solid #f0f7f0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+        }
+        
+        .upload-instructions {
+            background: rgba(44, 85, 48, 0.95);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            text-align: center;
+            font-size: 1.1rem;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .organizer-photo:hover .upload-instructions {
+            display: block;
+        }
+        
+        #organizerUpload {
+            display: none;
+        }
+        
+        .upload-label {
+            cursor: pointer;
+            display: block;
+        }
+        
+        .organizer-info {
+            flex: 1;
+        }
+        
+        .organizer-title {
+            color: #d4af37;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Authors Grid */
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+        
+        .author-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+        
+        .author-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+        }
+        
+        .author-header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .author-name {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+        
+        .author-genre {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        .author-quote {
+            font-style: italic;
+            color: #444;
+            line-height: 1.8;
+            margin: 2rem;
+            padding-left: 1.5rem;
+            border-left: 4px solid #d4af37;
+            min-height: 140px;
+            font-size: 1.15rem;
+        }
+        
+        .author-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .author-link {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: 35px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+        
+        .amazon-link {
+            background: linear-gradient(135deg, #FF9900 0%, #FF6600 100%);
+            color: white;
+        }
+        
+        .author-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .active-author {
+            position: relative;
+        }
+        
+        .active-author:after {
+            content: 'Active Author';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #d4af37;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Benefits Section */
+        .benefits-section {
+            background: linear-gradient(135deg, #f0f7f0 0%, #e6f0e6 100%);
+            border-radius: 20px;
+            padding: 4rem;
+            margin: 5rem 0;
+            border: 3px solid #d4af37;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .benefit-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-top: 5px solid #4a7c59;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .benefit-icon {
+            background: #d4af37;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .benefit-title {
+            color: #2c5530;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-description {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        /* Process Steps */
+        .process-steps {
+            counter-reset: step-counter;
+        }
+        
+        .process-step {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            padding-left: 100px;
+            border-left: 5px solid #d4af37;
+        }
+        
+        .process-step:before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 2.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+        
+        .process-title {
+            color: #2c5530;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .process-description {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.15rem;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f9f9f9;
+            padding: 4rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 2.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #2c5530;
+            font-size: 1.3rem;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1.3rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4a7c59;
+            box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.15);
+        }
+        
+        .form-group textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+        
+        .submit-button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #2c5530 0%, #1a3a20 100%);
+            color: white;
+            border: none;
+            padding: 1.5rem;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            letter-spacing: 0.5px;
+        }
+        
+        .submit-button:hover {
+            background: linear-gradient(135deg, #4a7c59 0%, #2c5530 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            font-size: 2rem;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-link:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.6s;
+        }
+        
+        .social-link:hover:before {
+            left: 100%;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+        }
+        
+        .social-link.facebook { 
+            background: linear-gradient(135deg, #1877F2 0%, #0d5cb6 100%); 
+            color: white;
+        }
+        .social-link.instagram { 
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+            color: white;
+        }
+        .social-link.email { 
+            background: linear-gradient(135deg, #EA4335 0%, #D14836 100%); 
+            color: white;
+        }
+        
+        /* Meeting Info */
+        .meeting-info {
+            background: linear-gradient(135deg, #f0f7f0 0%, #e6f0e6 100%);
+            padding: 3.5rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 4rem 0;
+            border: 3px dashed #4a7c59;
+        }
+        
+        .meeting-date {
+            font-size: 2.8rem;
+            color: #2c5530;
+            font-weight: 900;
+            margin: 1.5rem 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c5530 0%, #1a3a20 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            margin-top: 5rem;
+        }
+        
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto 4rem;
+        }
+        
+        .footer-logo {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: #d4af37;
+            letter-spacing: 0.5px;
+        }
+        
+        footer p {
+            margin-bottom: 0.8rem;
+            opacity: 0.95;
+            font-size: 1.2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 25px;
+            }
+            
+            .hero h2 {
+                font-size: 3.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.6rem;
+            }
+            
+            h2 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .organizer-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 3rem;
+            }
+            
+            .organizer-photo {
+                flex: 0 0 280px;
+            }
+            
+            .organizer-photo img {
+                height: 280px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+            
+            .authors-grid {
+                grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+                gap: 2.5rem;
+            }
+            
+            .section-bg {
+                padding: 3.5rem;
+            }
+            
+            .process-step {
+                padding-left: 90px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 2.5rem;
+            }
+            
+            .logo p {
+                font-size: 1.3rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.4rem;
+            }
+            
+            .hero {
+                padding: 7rem 1.5rem;
+            }
+            
+            h2 {
+                font-size: 2.4rem;
+            }
+            
+            .section-bg {
+                padding: 2.5rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav a {
+                padding: 0.8rem 1.5rem;
+                font-size: 1.1rem;
+            }
+            
+            .contact-form {
+                padding: 2.5rem;
+            }
+            
+            .meeting-date {
+                font-size: 2.2rem;
+            }
+            
+            .authors-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .cta-button {
+                padding: 1.2rem 3rem;
+                font-size: 1.3rem;
+            }
+            
+            .section-intro {
+                font-size: 1.4rem;
+            }
+            
+            .process-step {
+                padding: 2rem 2rem 2rem 80px;
+            }
+            
+            .process-step:before {
+                left: 1.5rem;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                font-size: 16px;
+            }
+            
+            .logo h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+            
+            .process-step {
+                padding: 1.5rem 1.5rem 1.5rem 70px;
+            }
+            
+            .process-step:before {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+                left: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>The Page Turners Book Club</h1>
+                <p>Where Stories Come Alive Through Shared Reading Experience</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" class="nav-link" data-page="organizer"><i class="fas fa-user-tie"></i> Organizer</a></li>
+                <li><a href="#" class="nav-link" data-page="authors"><i class="fas fa-pen-fancy"></i> Authors</a></li>
+                <li><a href="#" class="nav-link" data-page="benefits"><i class="fas fa-star"></i> What You Get</a></li>
+                <li><a href="#" class="nav-link" data-page="contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero-section">
+        <div class="container hero-content">
+            <h2>Connect with Readers Who Truly Appreciate Your Work</h2>
+            <p>Join a vibrant community of passionate readers who engage deeply with literature, discuss meaningfully, and champion authors they believe in. Discover why leading authors choose The Page Turners.</p>
+            <a href="#" class="cta-button nav-link" data-page="benefits">Discover What Authors Get</a>
+        </div>
+    </section>
+
+    <!-- Home Page -->
+    <section id="home" class="page-section active">
+        <div class="container">
+            <div class="section-bg">
+                <h2>Welcome to The Page Turners</h2>
+                <div style="text-align: center; max-width: 1000px; margin: 0 auto;">
+                    <p style="font-size: 1.4rem; line-height: 1.9; color: #444; margin-bottom: 2.5rem; font-weight: 500;">
+                        For over five years, The Page Turners Book Club has been a sanctuary for literary enthusiasts who believe that great books deserve thoughtful discussion and meaningful engagement. We bring together passionate readers and visionary authors in a dynamic community.
+                    </p>
+                    
+                    <div style="background: linear-gradient(135deg, #f0f7f0 0%, #ffffff 100%); padding: 3.5rem; border-radius: 20px; margin: 3.5rem 0; border-left: 6px solid #d4af37; border-right: 6px solid #d4af37;">
+                        <h3 style="color: #2c5530; margin-bottom: 2rem; font-size: 2.2rem;">Our Literary Philosophy</h3>
+                        <p style="color: #444; line-height: 1.9; margin-bottom: 1.5rem; font-size: 1.3rem; font-weight: 500;">
+                            We curate each selection with care, balancing contemporary voices with timeless classics, ensuring every book provides rich material for discussion, reflection, and intellectual growth.
+                        </p>
+                        <p style="color: #444; line-height: 1.9; font-size: 1.3rem; font-weight: 500;">
+                            Our meetings are more than just gatheringsâ€”they're conversations that explore themes, analyze characters, and appreciate the craft of writing in a respectful, inclusive environment that values every perspective.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organizer Page -->
+    <section id="organizer" class="page-section">
+        <div class="container">
+            <div class="section-bg">
+                <h2>Meet Our Organizer</h2>
+                <div class="organizer-container">
+                    <div class="organizer-photo">
+                        <label for="organizerUpload" class="upload-label">
+                            <img id="organizerImage" src="https://secure.meetupstatic.com/photos/member/8/8/8/8/highres_309850632.jpeg" alt="Carmela Ruiz - Book Club Organizer">
+                            <div class="upload-instructions">
+                                Click to upload your own organizer photo
+                            </div>
+                        </label>
+                        <input type="file" id="organizerUpload" accept="image/*">
+                    </div>
+                    <div class="organizer-info">
+                        <h3 style="color: #2c5530; font-size: 2.5rem; margin-bottom: 0.8rem;">Carmela Ruiz</h3>
+                        <div class="organizer-title">Founder & Literary Guide</div>
+                        
+                        <div style="color: #444; line-height: 1.9; margin-top: 2rem; font-size: 1.2rem;">
+                            <p style="margin-bottom: 1.5rem; font-weight: 500;">Carmela brings over a decade of literary programming experience to The Page Turners. With a background in English literature and a passion for community building, she has cultivated a space where meaningful literary dialogue thrives.</p>
+                            
+                            <p style="margin-bottom: 1.5rem; font-weight: 500;">Her thoughtful approach to book selection ensures a diverse range of voices and perspectives, while her facilitation skills create an environment where every member feels heard and valued.</p>
+                            
+                            <p style="margin-bottom: 1.5rem; font-weight: 500; font-style: italic; color: #2c5530;">"What makes our club special," Carmela explains, "is the genuine connection members form not just with the books, but with each other. We're building a literary community that supports authors and enriches readers."</p>
+                            
+                            <p style="font-weight: 500;">Under her guidance, The Page Turners has grown into one of the most respected book clubs in the Los Altos Hills area, known for its insightful discussions and welcoming atmosphere.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authors Page -->
+    <section id="authors" class="page-section">
+        <div class="container">
+            <div class="section-bg">
+                <h2>What Authors Say About Us</h2>
+                <p class="section-intro">Hear from current, active authors who have experienced the meaningful engagement of our book club community. These bestselling authors appreciate our thoughtful discussions and genuine reader connections.</p>
+                
+                <div class="authors-grid">
+                    <!-- Author 1 - Sarah Peyton -->
+                    <div class="author-card active-author">
+                        <div class="author-header">
+                            <div class="author-name">Sarah Peyton</div>
+                            <div class="author-genre">Neuroscience, Self-Help, Personal Growth</div>
+                        </div>
+                        <div class="author-quote">
+                            "The Page Turners' discussion of 'Your Resonant Self' was profoundly insightful. Their engagement with the neuroscience of healing showed a deep commitment to understanding transformative work. Truly exceptional readers."
+                        </div>
+                        <div class="author-links">
+                            <a href="https://a.co/d/1rUReKg" target="_blank" class="author-link amazon-link">
+                                <i class="fab fa-amazon"></i> View on Amazon
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Author 2 - Colleen Hoover -->
+                    <div class="author-card active-author">
+                        <div class="author-header">
+                            <div class="author-name">Colleen Hoover</div>
+                            <div class="author-genre">Romance, New Adult Fiction</div>
+                        </div>
+                        <div class="author-quote">
+                            "The emotional intelligence and thoughtful analysis displayed by The Page Turners during our discussion was truly remarkable. They understand the heart of storytelling."
+                        </div>
+                        <div class="author-links">
+                            <a href="https://a.co/d/g5f2jas" target="_blank" class="author-link amazon-link">
+                                <i class="fab fa-amazon"></i> View on Amazon
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Author 3 - Taylor Jenkins Reid -->
+                    <div class="author-card active-author">
+                        <div class="author-header">
+                            <div class="author-name">Taylor Jenkins Reid</div>
+                            <div class="author-genre">Contemporary Fiction, Historical Fiction</div>
+                        </div>
+                        <div class="author-quote">
+                            "The Page Turners' discussion of 'The Seven Husbands of Evelyn Hugo' was one of the most insightful I've ever encountered. Their analysis of character motivations and narrative structure was exceptional."
+                        </div>
+                        <div class="author-links">
+                            <a href="https://a.co/d/8WOwN8h" target="_blank" class="author-link amazon-link">
+                                <i class="fab fa-amazon"></i> View on Amazon
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Author 4 - Emily Henry -->
+                    <div class="author-card active-author">
+                        <div class="author-header">
+                            <div class="author-name">Emily Henry</div>
+                            <div class="author-genre">Romantic Comedy, Contemporary Fiction</div>
+                        </div>
+                        <div class="author-quote">
+                            "Carmela's thoughtful questions and the club's lively discussion made me see my own work in new ways. A truly engaged community of readers."
+                        </div>
+                        <div class="author-links">
+                            <a href="https://a.co/d/430ygot" target="_blank" class="author-link amazon-link">
+                                <i class="fab fa-amazon"></i> View on Amazon
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Author 5 - Rebecca Yarros -->
+                    <div class="author-card active-author">
+                        <div class="author-header">
+                            <div class="author-name">Rebecca Yarros</div>
+                            <div class="author-genre">Romance, Fantasy Romance</div>
+                        </div>
+                        <div class="author-quote">
+                            "The depth of analysis for 'Fourth Wing' was incredible. The Page Turners don't just read - they truly engage with every layer of the story."
+                        </div>
+                        <div class="author-links">
+                            <a href="https://a.co/d/2xGteow" target="_blank" class="author-link amazon-link">
+                                <i class="fab fa-amazon"></i> View on Amazon
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Author 6 - Alex Michaelides -->
+                    <div class="author-card active-author">
+                        <div class="author-header">
+                            <div class="author-name">Alex Michaelides</div>
+                            <div class="author-genre">Psychological Thriller, Mystery</div>
+                        </div>
+                        <div class="author-quote">
+                            "As a thriller writer, I appreciate readers who pick up on subtle clues. The Page Turners noticed details most readers miss - impressive!"
+                        </div>
+                        <div class="author-links">
+                            <a href="https://a.co/d/gYHsdXF" target="_blank" class="author-link amazon-link">
+                                <i class="fab fa-amazon"></i> View on Amazon
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Author 7 - Bonnie Garmus -->
+                    <div class="author-card active-author">
+                        <div class="author-header">
+                            <div class="author-name">Bonnie Garmus</div>
+                            <div class="author-genre">Literary Fiction, Historical Fiction</div>
+                        </div>
+                        <div class="author-quote">
+                            "The discussion of 'Lessons in Chemistry' was both intellectually stimulating and emotionally resonant. This club understands the intersection of science, feminism, and storytelling."
+                        </div>
+                        <div class="author-links">
+                            <a href="https://a.co/d/i4G5ytF" target="_blank" class="author-link amazon-link">
+                                <i class="fab fa-amazon"></i> View on Amazon
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Author 8 - Lucy Foley -->
+                    <div class="author-card active-author">
+                        <div class="author-header">
+                            <div class="author-name">Lucy Foley</div>
+                            <div class="author-genre">Mystery, Thriller</div>
+                        </div>
+                        <div class="author-quote">
+                            "The Page Turners' ability to analyze complex narrative structures and unreliable narrators made our discussion of 'The Guest List' incredibly rewarding."
+                        </div>
+                        <div class="author-links">
+                            <a href="https://a.co/d/8wAuHY2" target="_blank" class="author-link amazon-link">
+                                <i class="fab fa-amazon"></i> View on Amazon
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Author 9 - Madeline Miller -->
+                    <div class="author-card active-author">
+                        <div class="author-header">
+                            <div class="author-name">Madeline Miller</div>
+                            <div class="author-genre">Historical Fiction, Mythology</div>
+                        </div>
+                        <div class="author-quote">
+                            "Their understanding of classical references and modern reinterpretations in 'Circe' showed a sophisticated reading community that bridges ancient and contemporary."
+                        </div>
+                        <div class="author-links">
+                            <a href="https://a.co/d/aQIBaCW" target="_blank" class="author-link amazon-link">
+                                <i class="fab fa-amazon"></i> View on Amazon
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Author 10 - Gabrielle Zevin -->
+                    <div class="author-card active-author">
+                        <div class="author-header">
+                            <div class="author-name">Gabrielle Zevin</div>
+                            <div class="author-genre">Literary Fiction, Speculative Fiction</div>
+                        </div>
+                        <div class="author-quote">
+                            "The discussion of 'Tomorrow, and Tomorrow, and Tomorrow' was profoundly moving. The Page Turners understood the heart of friendship, creativity, and human connection in the digital age."
+                        </div>
+                        <div class="author-links">
+                            <a href="https://a.co/d/5Vi1pC7" target="_blank" class="author-link amazon-link">
+                                <i class="fab fa-amazon"></i> View on Amazon
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #e6f0e6;">
+                    <p style="color: #2c5530; font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem;">
+                        <i class="fas fa-star" style="color: #d4af37; margin-right: 10px;"></i> 
+                        All authors featured are currently active and publishing new works
+                    </p>
+                    <p style="color: #666; font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+                        These bestselling authors appreciate our thoughtful discussions and have experienced firsthand the meaningful engagement of The Page Turners community.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Page -->
+    <section id="benefits" class="page-section">
+        <div class="container">
+            <div class="section-bg">
+                <h2>What Authors Get From Our Club</h2>
+                <p class="section-intro">When your book is featured with The Page Turners, you receive comprehensive engagement that goes beyond simple reading. Here's exactly what we provide to our featured authors.</p>
+                
+                <div class="benefits-section">
+                    <h3 style="color: #2c5530; text-align: center; font-size: 2.2rem; margin-bottom: 2rem;">The Value We Provide to Featured Authors</h3>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <div class="benefit-title">Genuine Word-of-Mouth</div>
+                            <div class="benefit-description">
+                                Your book gains authentic recommendations from engaged, passionate readers who genuinely connect with your work and share it within their networks.
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                            <div class="benefit-title">Organic Social Sharing</div>
+                            <div class="benefit-description">
+                                Members share quotes, impressions, and reviews across Instagram, Goodreads, and BookBub, creating ongoing visibility long after the discussion.
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="benefit-title">Deep Reader Engagement</div>
+                            <div class="benefit-description">
+                                Readers who purchase, download, read, and deeply discuss your story, providing you with meaningful insights into how your work resonates.
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="benefit-title">Continued Visibility</div>
+                            <div class="benefit-description">
+                                Your book continues finding new readers as members recommend it to their friends, book clubs, and social circles long after our session.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 5rem;">
+                    <h3 style="color: #2c5530; text-align: center; font-size: 2.2rem; margin-bottom: 3rem;">Our 4-Step Author Engagement Process</h3>
+                    
+                    <div class="process-steps">
+                        <!-- Step 1 -->
+                        <div class="process-step">
+                            <div class="process-title">1. Book Spotlight</div>
+                            <div class="process-description">
+                                We begin by introducing your book to our readers and partner clubs, building interest and getting it on their reading lists. Your book receives dedicated promotion through our channels, creating anticipation and excitement among our community of engaged readers.
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2 -->
+                        <div class="process-step">
+                            <div class="process-title">2. Independent Reading</div>
+                            <div class="process-description">
+                                Members download the book using the Smashwords coupon and read at their own pace. If you have a short discussion guide (even just five to eight questions or themes), we'll happily share it with readers. If not, Carmela can create one tailored to your book's themes and characters.
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3 -->
+                        <div class="process-step">
+                            <div class="process-title">3. Reader Discussion</div>
+                            <div class="process-description">
+                                Our community meets to discuss your story, focusing on the emotional arc, character dynamics, themes, and the elements that make your book memorable. These are deep, meaningful conversations that explore every layer of your work.
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4 -->
+                        <div class="process-step">
+                            <div class="process-title">4. Post-Discussion Visibility</div>
+                            <div class="process-description">
+                                After the session, we share quotes, standout reactions, and overall impressions across our channels. This keeps the conversation going and helps your book continue finding new readers through authentic, enthusiastic recommendations.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 4rem; padding: 3rem; background: linear-gradient(135deg, #f8f5f0 0%, #f0f7f0 100%); border-radius: 15px;">
+                    <h3 style="color: #2c5530; font-size: 2rem; margin-bottom: 1.5rem;">Ready to Have Your Book Featured?</h3>
+                    <p style="font-size: 1.3rem; color: #555; margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                        Join the ranks of bestselling authors who have experienced the meaningful engagement of The Page Turners community.
+                    </p>
+                    <a href="#" class="cta-button nav-link" data-page="contact" style="font-size: 1.3rem; padding: 1.2rem 3rem;">Contact Carmela to Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page-section">
+        <div class="container">
+            <div class="section-bg">
+                <h2>Connect With Us</h2>
+                <p class="section-intro">Are you an author interested in having your book featured in our club? Send us a message and we'll get back to you promptly.</p>
+                
+                <div class="contact-form">
+                    <form id="authorContactForm">
+                        <div class="form-group">
+                            <label for="authorName">Your Name *</label>
+                            <input type="text" id="authorName" name="authorName" required placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="authorEmail">Your Email *</label>
+                            <input type="email" id="authorEmail" name="authorEmail" required placeholder="Enter your email address">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bookTitle">Book Title *</label>
+                            <input type="text" id="bookTitle" name="bookTitle" required placeholder="Title of your book">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="genre">Genre</label>
+                            <select id="genre" name="genre">
+                                <option value="">Select a genre</option>
+                                <option value="literary-fiction">Literary Fiction</option>
+                                <option value="mystery-thriller">Mystery/Thriller</option>
+                                <option value="science-fiction">Science Fiction</option>
+                                <option value="fantasy">Fantasy</option>
+                                <option value="historical-fiction">Historical Fiction</option>
+                                <option value="memoir">Memoir</option>
+                                <option value="non-fiction">Non-Fiction</option>
+                                <option value="romance">Romance</option>
+                                <option value="young-adult">Young Adult</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message to Carmela *</label>
+                            <textarea id="message" name="message" required placeholder="Tell us about your book and why it would be a good fit for The Page Turners Book Club..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-button">
+                            <i class="fas fa-paper-plane"></i> Send Message to Carmela
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="social-links">
+                    <!-- Facebook link to The Page Turners Facebook page -->
+                    <a href="https://www.facebook.com/ThePageTurnersBookClub" class="social-link facebook" target="_blank" id="facebookLink">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <!-- Instagram link to The Page Turners Instagram page -->
+                    <a href="https://www.instagram.com/ThePageTurnersBookClub" class="social-link instagram" target="_blank" id="instagramLink">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="mailto:carmela.pageturners@gmail.com" class="social-link email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+                
+                <!-- Meeting Info -->
+                <div class="meeting-info">
+                    <h3 style="color: #2c5530; margin-bottom: 1.5rem; font-size: 2.2rem;">Our Next Book Club Meeting</h3>
+                    <p style="font-size: 1.4rem; margin-bottom: 0.5rem; font-weight: 600;">Join us for our next discussion on</p>
+                    <div class="meeting-date">December 20</div>
+                    <p style="font-size: 1.3rem; margin-bottom: 1rem; font-weight: 500;">Location: Virtual (Zoom link will be emailed to members)</p>
+                    <p style="font-size: 1.3rem; margin-bottom: 2rem; font-weight: 500;">Evening session - exact time sent with RSVP confirmation</p>
+                    <a href="mailto:carmela.pageturners@gmail.com?subject=RSVP for December 20 Meeting" class="cta-button" style="margin-top: 1.5rem; font-size: 1.3rem; padding: 1.2rem 3rem;">RSVP Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">The Page Turners</div>
+                <p>Los Altos Hills Book Club | Established 2020</p>
+                <p style="font-size: 1.4rem; font-weight: 600; color: #d4af37; margin: 1rem 0;">Organized by Carmela Ruiz</p>
+                <p>Email: carmela.pageturners@gmail.com</p>
+                
+                <div style="margin: 3rem 0;">
+                    <!-- Footer Facebook link -->
+                    <a href="https://www.facebook.com/ThePageTurnersBookClub" style="color: white; margin: 0 20px; font-size: 1.8rem;" target="_blank" id="footerFacebookLink"><i class="fab fa-facebook"></i></a>
+                    <!-- Footer Instagram link -->
+                    <a href="https://www.instagram.com/ThePageTurnersBookClub" style="color: white; margin: 0 20px; font-size: 1.8rem;" target="_blank" id="footerInstagramLink"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:carmela.pageturners@gmail.com" style="color: white; margin: 0 20px; font-size: 1.8rem;"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <p style="font-size: 1.1rem; margin-top: 2rem;">&copy; 2023 The Page Turners Book Club. All rights reserved.</p>
+            <p style="font-size: 1.3rem; font-weight: 500; margin-top: 1rem;">Building literary community one meaningful discussion at a time.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pageSections = document.querySelectorAll('.page-section');
+            
+            // Show home page by default
+            showPage('home');
+            
+            // Navigation click handlers
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Get page to show
+                    const pageToShow = this.getAttribute('data-page');
+                    
+                    // Show the selected page
+                    showPage(pageToShow);
+                    
+                    // Scroll to top of content (below hero)
+                    window.scrollTo({
+                        top: document.querySelector('.hero').offsetHeight,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Function to show specific page
+            function showPage(pageId) {
+                // Hide all pages
+                pageSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected page
+                const activePage = document.getElementById(pageId);
+                if (activePage) {
+                    activePage.classList.add('active');
+                }
+            }
+            
+            // Organizer photo upload functionality
+            const organizerUpload = document.getElementById('organizerUpload');
+            const organizerImage = document.getElementById('organizerImage');
+            
+            organizerUpload.addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        organizerImage.src = e.target.result;
+                        // Save to localStorage so it persists
+                        localStorage.setItem('organizerPhoto', e.target.result);
+                    }
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Load saved organizer photo if exists
+            const savedPhoto = localStorage.getItem('organizerPhoto');
+            if (savedPhoto) {
+                organizerImage.src = savedPhoto;
+            }
+            
+            // Contact form submission
+            const contactForm = document.getElementById('authorContactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const name = document.getElementById('authorName').value;
+                const email = document.getElementById('authorEmail').value;
+                const bookTitle = document.getElementById('bookTitle').value;
+                const genre = document.getElementById('genre').value;
+                const message = document.getElementById('message').value;
+                
+                // Create mailto link
+                const subject = `Author Inquiry: ${bookTitle}`;
+                let body = `Name: ${name}%0D%0AEmail: ${email}%0D%0ABook Title: ${bookTitle}`;
+                
+                if (genre) {
+                    body += `%0D%0AGenre: ${genre}`;
+                }
+                
+                body += `%0D%0A%0D%0AMessage:%0D%0A${message}`;
+                
+                // Open email client
+                window.location.href = `mailto:carmela.pageturners@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Show success message
+                alert('Thank you for your interest! Your email client will open with a pre-filled message to Carmela. Just hit send to contact us.');
+            });
+            
+            // Set Facebook and Instagram links
+            const facebookLinks = document.querySelectorAll('#facebookLink, #footerFacebookLink');
+            const instagramLinks = document.querySelectorAll('#instagramLink, #footerInstagramLink');
+            
+            // Set Facebook URLs (replace with your actual Facebook page URL)
+            facebookLinks.forEach(link => {
+                link.href = 'https://www.facebook.com/ThePageTurnersBookClub';
+            });
+            
+            // Set Instagram URLs (replace with your actual Instagram page URL)
+            instagramLinks.forEach(link => {
+                link.href = 'https://www.instagram.com/ThePageTurnersBookClub';
+            });
+            
+            // Background image upload functionality
+            const backgroundUpload = document.createElement('input');
+            backgroundUpload.type = 'file';
+            backgroundUpload.accept = 'image/*';
+            backgroundUpload.style.display = 'none';
+            document.body.appendChild(backgroundUpload);
+            
+            // Add a button to change background
+            const changeBgBtn = document.createElement('button');
+            changeBgBtn.innerHTML = '<i class="fas fa-image"></i> Change Background Image';
+            changeBgBtn.style.position = 'fixed';
+            changeBgBtn.style.bottom = '25px';
+            changeBgBtn.style.right = '25px';
+            changeBgBtn.style.background = '#2c5530';
+            changeBgBtn.style.color = 'white';
+            changeBgBtn.style.border = 'none';
+            changeBgBtn.style.padding = '15px 25px';
+            changeBgBtn.style.borderRadius = '35px';
+            changeBgBtn.style.cursor = 'pointer';
+            changeBgBtn.style.zIndex = '1000';
+            changeBgBtn.style.fontFamily = 'Open Sans, sans-serif';
+            changeBgBtn.style.fontSize = '1.1rem';
+            changeBgBtn.style.boxShadow = '0 6px 20px rgba(0,0,0,0.25)';
+            changeBgBtn.style.transition = 'all 0.4s ease';
+            changeBgBtn.style.fontWeight = '600';
+            document.body.appendChild(changeBgBtn);
+            
+            changeBgBtn.addEventListener('mouseenter', function() {
+                this.style.background = '#4a7c59';
+                this.style.transform = 'translateY(-5px) scale(1.05)';
+                this.style.boxShadow = '0 10px 25px rgba(0,0,0,0.3)';
+            });
+            
+            changeBgBtn.addEventListener('mouseleave', function() {
+                this.style.background = '#2c5530';
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.boxShadow = '0 6px 20px rgba(0,0,0,0.25)';
+            });
+            
+            changeBgBtn.addEventListener('click', function() {
+                backgroundUpload.click();
+            });
+            
+            backgroundUpload.addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        // Update the CSS variable for background
+                        document.documentElement.style.setProperty('--hero-background', `url('${e.target.result}')`);
+                        // Save to localStorage
+                        localStorage.setItem('heroBackground', e.target.result);
+                        alert('Background image updated successfully! The new image will appear behind the hero section.');
+                    }
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // Load saved background if exists
+            const savedBackground = localStorage.getItem('heroBackground');
+            if (savedBackground) {
+                document.documentElement.style.setProperty('--hero-background', `url('${savedBackground}')`);
+            }
+        });
+    </script>
+</body>
+</html>
